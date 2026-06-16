@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #070b14;
+  --color-void2: #0c1322;
+  --color-neon: #39ff8a;
+  --color-neondim: #1f9d6b;
+  --color-cyan: #2de2e6;
+  --color-magenta: #ff2e97;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #0f1b30 0%, #070b14 60%);
+  color: #d8e6f0;
+  font-family: 'Rajdhani', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* prevent rubber-band scroll & pull-to-refresh inside the game on mobile */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* respect notches / safe areas when installed as a PWA */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* disable accidental text selection on interactive game UI */
+button { -webkit-tap-highlight-color: transparent; }
+
+.font-display { font-family: 'Orbitron', sans-serif; }
+
+.neon-text {
+  text-shadow: 0 0 8px rgba(57,255,138,0.7), 0 0 24px rgba(57,255,138,0.35);
+}
+.neon-border {
+  box-shadow: 0 0 0 1px rgba(57,255,138,0.4), 0 0 18px rgba(57,255,138,0.18);
+}
+.glass {
+  background: rgba(12,19,34,0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(45,226,230,0.14);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(45,226,230,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,226,230,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0c1322; }
+::-webkit-scrollbar-thumb { background: #1f9d6b; border-radius: 5px; }
+
+.btn-neon {
+  background: linear-gradient(135deg, #1f9d6b, #2de2e6);
+  color: #04110a;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all .2s;
+}
+.btn-neon:hover { filter: brightness(1.12); box-shadow: 0 0 20px rgba(45,226,230,0.5); }
+.btn-neon:disabled { opacity: .5; cursor: not-allowed; filter: none; box-shadow: none; }
